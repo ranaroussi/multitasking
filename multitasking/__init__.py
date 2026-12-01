@@ -187,16 +187,18 @@ def getPool(name: Optional[str] = None) -> Dict[str, Union[str, int]]:
     if name is None:
         name = config["POOL_NAME"]
 
-    # Determine engine type from the pool configuration
+    pool = config["POOLS"][name]
+
+    # Determine engine type from the requested pool configuration
     engine = "thread"  # Default assumption
-    if config["POOLS"][config["POOL_NAME"]]["engine"] == Process:
+    if pool["engine"] == Process:
         engine = "process"
 
     # Return pool information as a dictionary
     return {
         "engine": engine,
         "name": name,
-        "threads": config["POOLS"][config["POOL_NAME"]]["threads"]
+        "threads": pool["threads"]
     }
 
 
