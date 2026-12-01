@@ -417,10 +417,6 @@ def wait_for_tasks(sleep: float = 0) -> bool:
     # Signal that we're in shutdown mode - no new tasks allowed
     config["KILL_RECEIVED"] = True
 
-    # Handle synchronous pools (threads=0) - nothing to wait for
-    if config["POOLS"][config["POOL_NAME"]]['threads'] == 0:
-        return True
-
     try:
         # Main waiting loop
         while True:
